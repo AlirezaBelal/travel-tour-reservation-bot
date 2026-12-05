@@ -8,6 +8,9 @@ test('product is static with no public reservation simulator or network executio
 test('product identity, source and architecture are explicit',()=>{
  for(const s of ['Travel Tour Reservation Bot','A structured booking workflow, from request to review.','href="#architecture">Explore the Architecture','PHP','MySQL','GPL-3.0-only','https://github.com/AlirezaBelal/travel-tour-reservation-bot'])assert(html.includes(s),s);
 });
+test('canonical points to the exact inherited production URL',()=>{
+ assert.deepEqual([...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(([,url])=>url),['https://alirezabelal.ir/travel-tour-reservation-bot/']);
+});
 test('lifecycle matches source permissions and capacity states',()=>{
  const rules=fs.readFileSync('src/BookingRules.php','utf8'),inventory=fs.readFileSync('src/TourInventory.php','utf8');
  assert(rules.includes("'pending' => ['confirmed', 'rejected', 'cancelled']"));assert(rules.includes("'confirmed' => ['cancelled', 'completed']"));
