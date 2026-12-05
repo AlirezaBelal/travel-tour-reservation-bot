@@ -70,6 +70,6 @@ Licensed under [GPL-3.0-only](LICENSE).
 
 ## Product website and architecture guide
 
-[Open the product website](https://alirezabelal.github.io/travel-tour-reservation-bot/)
+[Open the product website](https://alirezabelal.ir/travel-tour-reservation-bot/)
 
 The static product website explains the PHP/MySQL architecture, real reservation lifecycle, manual payment boundaries and independent installation. It contains no booking simulator, reservation form, checkout or live Telegram service.
